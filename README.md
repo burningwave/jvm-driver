@@ -17,9 +17,11 @@
 [![Repository dependents](https://badgen.net/github/dependents-repo/burningwave/jvm-driver)](https://github.com/burningwave/jvm-driver/network/dependents)
 [![HitCount](https://www.burningwave.org/generators/generate-visited-pages-badge.php)](https://www.burningwave.org#bw-counters)
 
-**Since version 9.0.0 Burningwave JVM Driver no longer contains drivers**: the drivers deprecated in version 8.24.0 have been removed, because the drivers of ToolFactory JVM Driver do the same with the JNI engine of Burningwave. Since version 9.0.0 the `org.burningwave:jvm-driver` artifact is a [**relocation**](https://maven.apache.org/guides/mini/guide-relocation.html) to `io.github.toolfactory:jvm-driver`: see how to [**move to ToolFactory JVM Driver**](#Moving-to-ToolFactory-JVM-Driver).
+**Since version 9.0.0 Burningwave JVM Driver no longer contains drivers**: the drivers deprecated in version 8.24.0 have been removed, because the drivers of ToolFactory JVM Driver do the same with the JNI engine of Burningwave.
 
 <br/>
+
+## Including Burningwave JVM Driver
 
 To include Burningwave JVM Driver in your projects simply use with **Apache Maven**:
 ```xml
@@ -29,7 +31,12 @@ To include Burningwave JVM Driver in your projects simply use with **Apache Mave
     <version>9.0.1</version>
 </dependency>
 ```
-This artifact is a [**relocation**](https://maven.apache.org/guides/mini/guide-relocation.html): Maven resolves it as ToolFactory JVM Driver, which uses JNI Executor, and prints a warning that suggests to update the dependency. So import **ToolFactory JVM Driver** instead:
+This artifact is a [**relocation**](https://maven.apache.org/guides/mini/guide-relocation.html): Maven resolves it as ToolFactory JVM Driver, which uses JNI Executor, and prints a warning that suggests to update the dependency. So take a look at [**Moving to ToolFactory JVM Driver**](#Moving-to-ToolFactory-JVM-Driver) to import ToolFactory JVM Driver instead.
+
+### <a name="Moving-to-ToolFactory-JVM-Driver"></a>Moving to ToolFactory JVM Driver
+
+The drivers of Burningwave JVM Driver extended the ones of ToolFactory JVM Driver, which since version 10.0.0 offers the same drivers with the JNI engine of Burningwave. To move to it:
+* replace the dependency on `org.burningwave:jvm-driver` with the one on ToolFactory JVM Driver:
 ```xml
 <dependency>
     <groupId>io.github.toolfactory</groupId>
@@ -37,9 +44,14 @@ This artifact is a [**relocation**](https://maven.apache.org/guides/mini/guide-r
     <version>10.1.1</version>
 </dependency>
 ```
-If you used the drivers of Burningwave JVM Driver, see also how to [**move to ToolFactory JVM Driver**](#Moving-to-ToolFactory-JVM-Driver).
+* use the classes with the same names of the `io.github.toolfactory.jvm` package instead of the `DynamicDriver`, `HybridDriver` and `NativeDriver` classes of the `org.burningwave.jvm` package, and `org.burningwave.jni.Executor` instead of `org.burningwave.jvm.NativeExecutor`;
+* in your `module-info.java`, require `io.github.toolfactory.jvm` instead of `org.burningwave.jvm`, as described in the [**README of ToolFactory JVM Driver**](https://github.com/toolfactory/jvm-driver#requiring-the-toolfactory-jvm-driver-module).
+
+The `io.github.toolfactory.jvm.Driver` interface and its `Factory` stay the same.
 
 <br/>
+
+## JNI Executor
 
 **JNI Executor** is a custom and [**extremely optimized JNI engine**](https://github.com/burningwave/jvm-driver/issues/3#issuecomment-1149840706) written in C++ that allows deep interaction with the JVM **without any restrictions**: it finds fields, reads and writes their values, allocates instances without calling their constructors and throws exceptions, regardless of access modifiers and module encapsulation. Since version 10.0.0 it is the default JNI engine of the drivers of [**ToolFactory JVM Driver**](https://toolfactory.github.io/jvm-driver/).
 
@@ -59,9 +71,7 @@ To use JNI Executor as a Java module, add the following to your `module-info.jav
 requires org.burningwave.jni;
 ```
 
-<br/>
-
-## Supported platforms
+### Supported platforms
 
 JNI Executor has no dependencies and contains the native libraries of all the following platforms, loading the one of the platform it runs on:
 
@@ -78,9 +88,7 @@ JNI Executor has no dependencies and contains the native libraries of all the fo
 
 The native libraries for Linux link the C++ runtime statically, so they do not require libstdc++.
 
-<br/>
-
-## Usage
+### Usage
 
 All the functionalities of JNI Executor are offered by the `org.burningwave.jni.Executor` class. For example:
 ```java
@@ -96,27 +104,9 @@ On JDK 24 and later the JVM prints a warning when JNI Executor loads its native 
 
 <br/>
 
-## <a name="Moving-to-ToolFactory-JVM-Driver"></a>Moving to ToolFactory JVM Driver
-
-The drivers of Burningwave JVM Driver extended the ones of ToolFactory JVM Driver, which since version 10.0.0 offers the same drivers with the JNI engine of Burningwave. To move to it:
-* replace the dependency on `org.burningwave:jvm-driver` with the one on ToolFactory JVM Driver:
-```xml
-<dependency>
-    <groupId>io.github.toolfactory</groupId>
-    <artifactId>jvm-driver</artifactId>
-    <version>10.1.1</version>
-</dependency>
-```
-* use the classes with the same names of the `io.github.toolfactory.jvm` package instead of the `DynamicDriver`, `HybridDriver` and `NativeDriver` classes of the `org.burningwave.jvm` package, and `org.burningwave.jni.Executor` instead of `org.burningwave.jvm.NativeExecutor`;
-* in your `module-info.java`, require `io.github.toolfactory.jvm` instead of `org.burningwave.jvm`, as described in the [**README of ToolFactory JVM Driver**](https://github.com/toolfactory/jvm-driver#requiring-the-toolfactory-jvm-driver-module).
-
-The `io.github.toolfactory.jvm.Driver` interface and its `Factory` stay the same. If you keep declaring `org.burningwave:jvm-driver` from version 9.0.0 on, Maven resolves it as ToolFactory JVM Driver and prints a warning that suggests to update the dependency.
-
-<br/>
-
 ## Benchmark
 
-The [**benchmark**](https://github.com/burningwave/jvm-driver/tree/main/benchmark) folder contains a [JMH](https://github.com/openjdk/jmh) benchmark that compares JNI Executor with [**Narcissus**](https://toolfactory.github.io/narcissus/) by running the same operations with several approaches, using `sun.misc.Unsafe`, standard reflection, `VarHandle` and the default and native drivers of ToolFactory JVM Driver as reference.
+The [**benchmark**](https://github.com/burningwave/jvm-driver/tree/main/benchmark) folder contains a [JMH](https://github.com/openjdk/jmh) benchmark.
 
 The benchmark runs on GitHub Actions on Linux and macOS, x64 and aarch64, and on Windows x64, when a pull request changes it or when it is started manually. Each run measures the throughput and the average time of every operation and shows the results in its summary: see the [**runs of the benchmark workflow**](https://github.com/burningwave/jvm-driver/actions/workflows/%5BM%5D%20benchmark.yml). Results on shared CI runners vary from run to run.
 

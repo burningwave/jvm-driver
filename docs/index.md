@@ -17,7 +17,7 @@
 [![Repository dependents](https://badgen.net/github/dependents-repo/burningwave/jvm-driver)](https://github.com/burningwave/jvm-driver/network/dependents)
 [![HitCount](https://www.burningwave.org/generators/generate-visited-pages-badge.php)](https://www.burningwave.org#bw-counters)
 
-**JNI Executor** is a custom and [**extremely optimized JNI engine**](https://github.com/burningwave/jvm-driver/issues/3#issuecomment-1149840706) written in C++ that allows deep interaction with the JVM **without any restrictions**: it finds fields, reads and writes their values, allocates instances without calling their constructors and throws exceptions, regardless of access modifiers and module encapsulation. Since version 10.0.0 it is the default JNI engine of the drivers of [**ToolFactory JVM Driver**](https://toolfactory.github.io/jvm-driver/).
+**Since version 9.0.0 Burningwave JVM Driver no longer contains drivers**: the drivers deprecated in version 8.24.0 have been removed, because the drivers of ToolFactory JVM Driver do the same with the JNI engine of Burningwave. Since version 9.0.0 the `org.burningwave:jvm-driver` artifact is a [**relocation**](https://maven.apache.org/guides/mini/guide-relocation.html) to `io.github.toolfactory:jvm-driver`: see how to [**move to ToolFactory JVM Driver**](#Moving-to-ToolFactory-JVM-Driver).
 
 <br/>
 
@@ -41,7 +41,7 @@ If you used the drivers of Burningwave JVM Driver, see also how to [**move to To
 
 <br/>
 
-**Since version 9.0.0 Burningwave JVM Driver no longer contains drivers**: the drivers deprecated in version 8.24.0 have been removed, because the drivers of ToolFactory JVM Driver do the same with the JNI engine of Burningwave. Since version 9.0.0 the `org.burningwave:jvm-driver` artifact is a [**relocation**](https://maven.apache.org/guides/mini/guide-relocation.html) to `io.github.toolfactory:jvm-driver`: see how to [**move to ToolFactory JVM Driver**](#Moving-to-ToolFactory-JVM-Driver).
+**JNI Executor** is a custom and [**extremely optimized JNI engine**](https://github.com/burningwave/jvm-driver/issues/3#issuecomment-1149840706) written in C++ that allows deep interaction with the JVM **without any restrictions**: it finds fields, reads and writes their values, allocates instances without calling their constructors and throws exceptions, regardless of access modifiers and module encapsulation. Since version 10.0.0 it is the default JNI engine of the drivers of [**ToolFactory JVM Driver**](https://toolfactory.github.io/jvm-driver/).
 
 To include JNI Executor in your projects simply use with **Apache Maven**:
 ```xml
